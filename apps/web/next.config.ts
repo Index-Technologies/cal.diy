@@ -348,10 +348,6 @@ const nextConfig = (phase: string): NextConfig => {
           destination: "/api/user/avatar?teamname=:teamname",
         },
         {
-          source: "/icons/sprite.svg",
-          destination: `${process.env.NEXT_PUBLIC_WEBAPP_URL}/icons/sprite.svg`,
-        },
-        {
           source: "/_proxy/dub/track/:path",
           destination: "https://api.dub.co/track/:path",
         },
@@ -385,25 +381,33 @@ const nextConfig = (phase: string): NextConfig => {
         value: "*",
       };
 
+      // Allow framing inside the Alloy preview proxy. The default DENY breaks
+      // the iframed dev preview at localhost:8080.
+      const IS_ALLOY = process.env.IS_ALLOY === "true";
+
       return [
-        {
-          source: "/auth/:path*",
-          headers: [
-            {
-              key: "X-Frame-Options",
-              value: "DENY",
-            },
-          ],
-        },
-        {
-          source: "/signup",
-          headers: [
-            {
-              key: "X-Frame-Options",
-              value: "DENY",
-            },
-          ],
-        },
+        ...(IS_ALLOY
+          ? []
+          : [
+              {
+                source: "/auth/:path*",
+                headers: [
+                  {
+                    key: "X-Frame-Options",
+                    value: "DENY",
+                  },
+                ],
+              },
+              {
+                source: "/signup",
+                headers: [
+                  {
+                    key: "X-Frame-Options",
+                    value: "DENY",
+                  },
+                ],
+              },
+            ]),
         {
           source: "/:path*",
           headers: [
