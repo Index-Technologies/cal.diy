@@ -36,6 +36,12 @@ services:
     environment:
       NEXTAUTH_SECRET: local-dev-nextauth-secret-32-chars
       CALENDSO_ENCRYPTION_KEY: local-dev-encryption-key-24chars
+      # Point Prisma at the host-networked Postgres on port 5450.
+      DATABASE_URL: postgresql://postgres:@localhost:5450/calendso
+      DATABASE_DIRECT_URL: postgresql://postgres:@localhost:5450/calendso
+      # Cal.diy requires these URL env vars at boot (next.config.ts).
+      NEXT_PUBLIC_WEBAPP_URL: http://localhost:3000
+      NEXTAUTH_URL: http://localhost:3000/api/auth
       NODE_ENV: development
       NODE_OPTIONS: --max-old-space-size=8192
       # Force the dev server onto port 3000 for the Alloy preview proxy.
