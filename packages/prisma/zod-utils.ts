@@ -530,7 +530,7 @@ export const successRedirectUrl = z
 
 export const DeploymentTheme = z
   .object({
-    brand: z.string().default("#292929"),
+    brand: z.string().default("#5D4037"),
     textBrand: z.string().default("#ffffff"),
     darkBrand: z.string().default("#fafafa"),
     textDarkBrand: z.string().default("#292929"),
